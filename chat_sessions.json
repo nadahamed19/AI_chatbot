@@ -1,0 +1,30 @@
+{
+  "default": [
+    {
+      "role": "user",
+      "content": "hello"
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! How can I assist you today?"
+    },
+    {
+      "role": "user",
+      "content": "what is the cost"
+    },
+    {
+      "role": "assistant",
+      "content": "The context provided does not specify a particular cost for any items or services. It only mentions income from cars ($300) and bikes ($200). If you have a specific item or service in mind, please let me know!"
+    }
+  ],
+  "nada": [
+    {
+      "role": "user",
+      "content": "what is the cost"
+    },
+    {
+      "role": "assistant",
+      "content": "The context provided does not specify a particular cost for any items or services. It only mentions income amounts related to cars and bikes, which are $300 and $200, respectively. If you need information about a specific cost, please provide more details."
+    }
+  ]
+}
