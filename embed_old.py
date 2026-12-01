@@ -1,12 +1,15 @@
 import json
 from openai import OpenAI
 import re
+import os
+from embedding import chunk_text
+from dotenv import load_dotenv
 
+load_dotenv()
 INPUT_JSON = "processed_documents.json"
 OUTPUT_JSON = "document_embeddings.json"
 
-client = OpenAI(api_key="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")
-
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 def chunk_text_paragraphs(text, max_tokens=500):
     paragraphs = re.split(r'\n+', text)
     chunks = []

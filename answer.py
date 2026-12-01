@@ -1,10 +1,12 @@
-from openai import OpenAI
+
 from search import search
 import json
 import os
+from dotenv import load_dotenv
+from openai import OpenAI
 
-client = OpenAI(api_key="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")
-
+load_dotenv()
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 def detect_language(text):
     """Simple language detection"""
     if any(char in text for char in 'أبتثجحخدذرزسشصضطظعغفقكلمنهوي'):

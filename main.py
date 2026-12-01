@@ -4,10 +4,12 @@ from typing import Optional
 import extraction
 import embedding
 from answer import answer_question, session_manager
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
 app = FastAPI(title="RAG PDF QA System")
-session_auth = "epa4<1I8!RnP"
-
+session_auth = os.getenv("API_BEARER_TOKEN")
 class QueryRequest(BaseModel):
     query: str
     top_k: Optional[int] = 3

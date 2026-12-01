@@ -3,12 +3,15 @@ from openai import OpenAI
 import re
 import time
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 CHUNK_DOCS_PER_RUN = 1    
 TIME_LIMIT = 15          
 PROGRESS_FILE = "progress.json"
 
-client = OpenAI(api_key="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") 
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 def load_progress():
     if not os.path.exists(PROGRESS_FILE):
